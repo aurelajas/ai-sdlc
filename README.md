@@ -31,6 +31,17 @@ flowchart TD
     M --> V["Validators<br/>How to verify it"]
     M --> ST["Standards<br/>Which rules to follow"]
     M --> T["Templates<br/>How to document it"]
+    M -->|Retrieved by the client| O["SDLC Orchestrator"]
+    H["Human approvals"] <--> O
+    O --> R["Requirements"]
+    R -->|Validate + approve| D["Design"]
+    D -->|Validate + approve| P["Planning"]
+    P -->|Plan + implementation approval| DEV["Development"]
+    DEV -->|Tests + reviews| QA["QA"]
+    QA -->|Acceptance evidence| REL["Release readiness"]
+    QA -.->|Approved defect repair| DEV
+    REL --> REPO["Project repository<br/>Docs · Code · State · Evidence"]
+    O -.->|Persist context| REPO
 
     classDef client fill:#e2e8f0,stroke:#64748b,color:#1e293b
     classDef playbook fill:#334155,stroke:#64748b,color:#ffffff
@@ -41,7 +52,9 @@ flowchart TD
     classDef standard fill:#fce7f3,stroke:#f472b6,color:#9d174d
     classDef template fill:#cffafe,stroke:#22d3ee,color:#155e75
     class C client
-    class M playbook
+    class M,O playbook
+    class R,D,P,DEV,QA,REL,REPO client
+    class H loop
     class S skill
     class A role
     class L loop
