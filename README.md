@@ -24,63 +24,30 @@ Skills and role definitions are instructions, not autonomous processes running o
 
 ```mermaid
 flowchart TD
-    subgraph CLIENTS["Choose your AI agent"]
-        direction LR
-        C1["Codex"]
-        C2["Claude Code"]
-        C3["Other MCP-compatible agents"]
-    end
-    C1 <--> MCP
-    C2 <--> MCP
-    C3 <--> MCP
-
-    subgraph SERVER["Shared MCP server · FastMCP / Google Cloud Run"]
-        MCP["MCP · Streamable HTTP"]
-        MCP --- S["Skills<br/>What to do"]
-        MCP --- A["Agents / Roles<br/>Who does it"]
-        MCP --- L["Loops<br/>In what order"]
-        MCP --- V["Validator source<br/>How to verify it"]
-        MCP --- ST["Standards<br/>Which rules to follow"]
-        MCP --- T["Templates<br/>How to document it"]
-    end
-
-    MCP -->|Client retrieves the playbook| O
-
-    subgraph LOCAL["Client-side execution"]
-        O["SDLC Orchestrator<br/>Coordinates skills, roles, loops and gates"]
-        H["Human product owner / reviewer"] <-->|Decisions and approvals| O
-        O --> R["Requirements"]
-        R -->|Validate + approve| D["Design"]
-        D -->|Validate + approve| P["Planning"]
-        P -->|Plan + implementation approval| DEV["Development"]
-        DEV -->|Tests + reviews| QA["QA"]
-        QA -->|Current acceptance evidence| REL["Release readiness"]
-        QA -.->|Approved defect repair| DEV
-        REL -->|Readiness evidence| REPO["Project repository<br/>Docs · Code · State · Approvals · Tests"]
-        O -.->|Persist context throughout| REPO
-        O <-->|Separate authenticated access| GH["GitHub<br/>Issues · Branches · PRs"]
-    end
+    C["Codex · Claude Code · Other AI agents"] <-->|MCP over HTTPS| M["Shared AI-SDLC Playbook<br/>FastMCP · Google Cloud Run"]
+    M --> S["Skills<br/>What to do"]
+    M --> A["Agents / Roles<br/>Who does it"]
+    M --> L["Loops<br/>In what order"]
+    M --> V["Validators<br/>How to verify it"]
+    M --> ST["Standards<br/>Which rules to follow"]
+    M --> T["Templates<br/>How to document it"]
 
     classDef client fill:#e2e8f0,stroke:#64748b,color:#1e293b
-    classDef mcp fill:#334155,stroke:#64748b,color:#ffffff
+    classDef playbook fill:#334155,stroke:#64748b,color:#ffffff
     classDef skill fill:#dbeafe,stroke:#60a5fa,color:#1e40af
     classDef role fill:#ede9fe,stroke:#a78bfa,color:#6d28d9
     classDef loop fill:#ffedd5,stroke:#fb923c,color:#9a3412
     classDef validator fill:#dcfce7,stroke:#4ade80,color:#166534
     classDef standard fill:#fce7f3,stroke:#f472b6,color:#9d174d
     classDef template fill:#cffafe,stroke:#22d3ee,color:#155e75
-    classDef phase fill:#f1f5f9,stroke:#94a3b8,color:#1e293b
-    classDef human fill:#fef3c7,stroke:#f59e0b,color:#92400e
-    class C1,C2,C3 client
-    class MCP,O mcp
+    class C client
+    class M playbook
     class S skill
     class A role
     class L loop
     class V validator
     class ST standard
     class T template
-    class R,D,P,DEV,QA,REL,REPO,GH phase
-    class H human
 ```
 
 **MCP delivers the shared playbook; the orchestrator coordinates it; the client agent executes it.** Validators run locally, and project artifacts preserve context across sessions.
