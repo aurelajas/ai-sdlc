@@ -1,0 +1,38 @@
+{
+  "name": "design",
+  "steps": [
+    {
+      "skill": "create-design",
+      "agent": "architect",
+      "model_profile": "reasoning"
+    },
+    {
+      "skill": "review-design",
+      "agent": "architect",
+      "model_profile": "reasoning"
+    }
+  ],
+  "inputs": [
+    "docs/requirements.md"
+  ],
+  "outputs": [
+    "docs/design.md"
+  ],
+  "validators": [
+    "design"
+  ],
+  "approval": {
+    "gate": "design",
+    "before": "next_loop"
+  },
+  "repeat_until": null,
+  "conditional": {},
+  "on_failure": {
+    "return_to": "design",
+    "max_rounds": 2,
+    "requires_scope_approval": true
+  },
+  "on_success": {
+    "next_loop": "planning"
+  }
+}

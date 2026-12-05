@@ -1,0 +1,54 @@
+{
+  "name": "qa",
+  "steps": [
+    {
+      "skill": "plan-qa",
+      "agent": "qa-engineer",
+      "model_profile": "balanced"
+    },
+    {
+      "skill": "execute-qa",
+      "agent": "qa-engineer",
+      "model_profile": "balanced"
+    },
+    {
+      "skill": "triage-defect",
+      "agent": "qa-engineer",
+      "model_profile": "reasoning"
+    },
+    {
+      "skill": "report-defect",
+      "agent": "qa-engineer",
+      "model_profile": "efficient"
+    },
+    {
+      "skill": "verify-defect-fix",
+      "agent": "qa-engineer",
+      "model_profile": "balanced"
+    }
+  ],
+  "inputs": [
+    "docs/requirements.md"
+  ],
+  "outputs": [
+    "docs/qa-report.md"
+  ],
+  "validators": [
+    "qa"
+  ],
+  "approval": null,
+  "repeat_until": null,
+  "conditional": {
+    "triage-defect": "reported failure or standalone bug entry",
+    "report-defect": "classified bug and human authorizes issue",
+    "verify-defect-fix": "fix candidate exists; otherwise pause and return to development"
+  },
+  "on_failure": {
+    "return_to": "development",
+    "max_rounds": 2,
+    "requires_scope_approval": true
+  },
+  "on_success": {
+    "next_loop": "release"
+  }
+}

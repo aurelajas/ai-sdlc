@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "toolkit_revision": "UNSET",
+  "repository": "",
+  "base_branch": "main",
+  "phase": "requirements",
+  "step": 0,
+  "status": "paused",
+  "current_ticket": null,
+  "rework_rounds": 0,
+  "questions": [],
+  "requirements": [],
+  "tickets": [],
+  "approvals": {},
+  "test_runs": [],
+  "reviews": [],
+  "qa": [],
+  "defects": [],
+  "pull_requests": [],
+  "release": {},
+  "blockers": []
+}

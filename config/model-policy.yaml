@@ -1,0 +1,17 @@
+{
+  "mode": "advisory",
+  "fallback": "current_model",
+  "profiles": {
+    "reasoning": "Complex requirements, architecture, trade-offs and reviews",
+    "coding": "Implementation and automated tests",
+    "balanced": "Planning, QA investigation and validation",
+    "efficient": "Formatting approved issues and release notes"
+  },
+  "rules": [
+    "Never promise to change models through MCP",
+    "Offer a switch only at a saved boundary; never interrupt tool execution",
+    "If supported, delegate reviews to a distinct context/model; record actual reviewer and model only when known",
+    "Continue with current model if switching unavailable; do not claim independent review when same context",
+    "Never send secrets or require provider API keys"
+  ]
+}

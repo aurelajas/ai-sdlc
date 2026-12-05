@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "name",
+    "steps",
+    "inputs",
+    "outputs",
+    "validators",
+    "approval",
+    "on_failure",
+    "on_success"
+  ],
+  "properties": {
+    "name": {
+      "enum": [
+        "requirements",
+        "design",
+        "planning",
+        "development",
+        "qa",
+        "release"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "skill",
+          "agent",
+          "model_profile"
+        ],
+        "properties": {
+          "skill": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "model_profile": {
+            "enum": [
+              "reasoning",
+              "coding",
+              "balanced",
+              "efficient"
+            ]
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validators": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "on_failure": {
+      "type": "object"
+    },
+    "on_success": {
+      "type": "object"
+    }
+  }
+}

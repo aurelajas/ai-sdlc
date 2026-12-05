@@ -1,0 +1,8 @@
+# Engineering standards
+- Prefer the repository's existing conventions and smallest coherent change. Use explicit interfaces, clear naming, appropriate separation of concerns and understandable error handling. Avoid unnecessary abstractions and dependencies.
+- Define behavior before implementation. Requirements use stable FR IDs; acceptance criteria use stable AC IDs. Link design decisions, tickets, tests, defects and PRs. Keep nonfunctional requirements measurable and scoped.
+- Security by design: least privilege, server-side authorization, input validation, parameterized persistence, safe error responses, no secrets in code/logs/docs, dependency provenance, secure configuration, privacy-aware data retention. Consider concurrency and transaction integrity where relevant.
+- Tests: positive, negative, boundary, authorization and regression scenarios proportionate to risk. Capture exact command, exit status, revision and limitations. A skipped or unavailable check is NOT a pass.
+- Git: use a ticket-scoped branch, inspect status and target remote, preserve unrelated changes, do not force-push or rewrite history, stage only intended paths. Review diffs and require authorization for external mutations. Never disable checks to make a task pass.
+- Review: actionable findings with evidence, severity, impact, reference and remediation. Separate observed facts from hypotheses. Required checks failing or unknown block progression.
+- Release: assess actual candidate revision, acceptance evidence, security, migration/configuration, rollback, observability and release notes. Do not equate release readiness with deployment or certification.

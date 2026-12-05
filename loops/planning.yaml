@@ -1,0 +1,40 @@
+{
+  "name": "planning",
+  "steps": [
+    {
+      "skill": "plan-implementation",
+      "agent": "technical-lead",
+      "model_profile": "reasoning"
+    },
+    {
+      "skill": "create-tickets",
+      "agent": "technical-lead",
+      "model_profile": "efficient"
+    }
+  ],
+  "inputs": [
+    "docs/requirements.md",
+    "docs/design.md"
+  ],
+  "outputs": [
+    "docs/implementation-plan.md"
+  ],
+  "validators": [
+    "planning",
+    "tickets"
+  ],
+  "approval": {
+    "gate": "planning",
+    "before": "create-tickets"
+  },
+  "repeat_until": null,
+  "conditional": {},
+  "on_failure": {
+    "return_to": "planning",
+    "max_rounds": 2,
+    "requires_scope_approval": true
+  },
+  "on_success": {
+    "next_loop": "development"
+  }
+}

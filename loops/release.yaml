@@ -1,0 +1,38 @@
+{
+  "name": "release",
+  "steps": [
+    {
+      "skill": "assess-release-readiness",
+      "agent": "release-engineer",
+      "model_profile": "reasoning"
+    },
+    {
+      "skill": "prepare-release",
+      "agent": "release-engineer",
+      "model_profile": "efficient"
+    }
+  ],
+  "inputs": [
+    "docs/requirements.md",
+    "docs/qa-report.md",
+    "docs/review.md"
+  ],
+  "outputs": [
+    "docs/release-readiness.md",
+    "CHANGELOG.md"
+  ],
+  "validators": [
+    "release"
+  ],
+  "approval": null,
+  "repeat_until": null,
+  "conditional": {},
+  "on_failure": {
+    "return_to": "development",
+    "max_rounds": 2,
+    "requires_scope_approval": true
+  },
+  "on_success": {
+    "next_loop": null
+  }
+}

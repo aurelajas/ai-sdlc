@@ -1,0 +1,39 @@
+{
+  "name": "requirements",
+  "steps": [
+    {
+      "skill": "refine-requirements",
+      "agent": "business-analyst",
+      "model_profile": "reasoning"
+    },
+    {
+      "skill": "review-requirements",
+      "agent": "business-analyst",
+      "model_profile": "reasoning"
+    }
+  ],
+  "inputs": [
+    "docs/business-requirements.md"
+  ],
+  "outputs": [
+    "docs/requirements.md",
+    "docs/decisions.md"
+  ],
+  "validators": [
+    "requirements"
+  ],
+  "approval": {
+    "gate": "requirements",
+    "before": "next_loop"
+  },
+  "repeat_until": null,
+  "conditional": {},
+  "on_failure": {
+    "return_to": "requirements",
+    "max_rounds": 2,
+    "requires_scope_approval": true
+  },
+  "on_success": {
+    "next_loop": "design"
+  }
+}

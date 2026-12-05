@@ -1,0 +1,2 @@
+# Toolkit maintainer instructions
+Read docs/workflow-contract.md, standards/workflow.md and standards/engineering.md before edits. Keep identifiers, loop definitions, templates, roles, schemas and tests consistent. Keep the MCP read-only; never add arbitrary shell, filesystem paths, repository writes, model API keys or participant data persistence to the hosted service. Maintain portable skills and test catalog integrity before committing. Do not claim live deployment or cross-agent compatibility from static tests. Preserve human approvals and independent QA.

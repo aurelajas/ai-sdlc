@@ -1,0 +1,56 @@
+{
+  "name": "development",
+  "steps": [
+    {
+      "skill": "implement-ticket",
+      "agent": "developer",
+      "model_profile": "coding"
+    },
+    {
+      "skill": "generate-tests",
+      "agent": "developer",
+      "model_profile": "coding"
+    },
+    {
+      "skill": "review-code",
+      "agent": "code-reviewer",
+      "model_profile": "reasoning"
+    },
+    {
+      "skill": "review-security",
+      "agent": "security-reviewer",
+      "model_profile": "reasoning"
+    },
+    {
+      "skill": "create-pull-request",
+      "agent": "developer",
+      "model_profile": "balanced"
+    }
+  ],
+  "inputs": [
+    "docs/requirements.md",
+    "docs/design.md",
+    "docs/implementation-plan.md"
+  ],
+  "outputs": [
+    "docs/review.md"
+  ],
+  "validators": [
+    "implementation",
+    "development"
+  ],
+  "approval": {
+    "gate": "implementation",
+    "before": "implement-ticket"
+  },
+  "repeat_until": "all_approved_tickets_validated",
+  "conditional": {},
+  "on_failure": {
+    "return_to": "development",
+    "max_rounds": 2,
+    "requires_scope_approval": true
+  },
+  "on_success": {
+    "next_loop": "qa"
+  }
+}
